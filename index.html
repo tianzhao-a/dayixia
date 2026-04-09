@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Da一下，点亮青春</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #1a1a2e;
+            color: white;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        .page {
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .active {
+            display: flex;
+        }
+        .da-btn {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #48D1CC, #9370DB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: breathe 1.5s infinite alternate;
+            box-shadow: 0 0 40px rgba(72, 209, 204, 0.6);
+            color: white;
+        }
+        @keyframes breathe {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        .particle {
+            animation: explode 0.8s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .result-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            min-width: 80%;
+        }
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #48D1CC, #9370DB);
+            border: none;
+            color: white;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 第1页：封面 -->
+<div class="page active" id="page1">
+    <div class="text-6xl font-bold mb-6">Da</div>
+    <div class="text-xl mb-2">Da一下，点亮青春</div>
+    <div class="text-sm opacity-70">大学生线上互动广告</div>
+    <div class="btn mt-10" onclick="go(2)">点击开始</div>
+</div>
+
+<!-- 第2页：点击Da -->
+<div class="page" id="page2">
+    <div class="da-btn" id="daBtn" onclick="boom()">Da</div>
+    <div class="mt-8 text-lg">点击 Da，解锁你的青春态度</div>
+</div>
+
+<!-- 第3页：动画页 -->
+<div class="page" id="page3">
+    <div id="explode" class="da-btn particle">Da</div>
+</div>
+
+<!-- 第4页：结果页 -->
+<div class="page" id="page4">
+    <div id="poster" class="result-card">
+        <div class="text-4xl font-bold mb-4" id="icon">✨</div>
+        <div class="text-2xl font-bold mb-2" id="title">标题</div>
+        <div class="text-sm opacity-80" id="desc">描述</div>
+    </div>
+    <button class="btn" onclick="saveImage()">保存海报</button>
+    <button class="btn mt-4" onclick="go(2)">再Da一次</button>
+</div>
+
+<script>
+    let pages = document.querySelectorAll('.page');
+    function go(num) {
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById('page'+num).classList.add('active');
+    }
+
+    // 爆炸动画 + 随机结果
+    function boom() {
+        go(3);
+        setTimeout(() => {
+            let list = [
+                {icon:"🛡️",title:"反诈Da",desc:"不贪不信不点，守护青春钱包"},
+                {icon:"💜",title:"心态Da",desc:"拒绝内耗，拥抱阳光心态"},
+                {icon:"🌱",title:"环保Da",desc:"低碳每一天，青春更出彩"},
+                {icon:"🚀",title:"青年Da",desc:"向上发光，青春当有为"}
+            ];
+            let res = list[Math.floor(Math.random()*4)];
+            document.getElementById('icon').innerText = res.icon;
+            document.getElementById('title').innerText = res.title;
+            document.getElementById('desc').innerText = res.desc;
+            go(4);
+        }, 800);
+    }
+
+    // 保存海报
+    function saveImage() {
+        html2canvas(document.getElementById("poster")).then(canvas => {
+            let a = document.createElement("a");
+            a.download = "青春Da海报.png";
+            a.href = canvas.toDataURL("image/png");
+            a.click();
+            alert("海报已保存！");
+        });
+    }
+</script>
+</body>
+</html>
